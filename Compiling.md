@@ -1,13 +1,15 @@
-Compiling VisioAutomation
+# Compiling VisioAutomation
 
-What You Need to Compile
-•	Visio 2007 
-•	Visual Studio 2010 SP1
+###What You Need to Compile
+* 2010
+* Visual Studio 2012 
 
-Using the VisioAutomation Library in your projects
-If you develop your own .NET assembly that uses the VisioAutomation library you should be aware that both assemblies have to reference the same version of Visio (in this case Visio 2007). 
+###Using the VisioAutomation Library in your projects
 
-Troubleshooting Compilation Problems with Visio Power Tools
+If you develop your own .NET assembly that uses the VisioAutomation library you should be aware that both assemblies have to reference the same version of Visio (in this case Visio 2010). 
+
+###Troubleshooting Compilation Problems with Visio Power Tools
+
 Visio Power Tools: “error MSB3326: Cannot import the following key file”
 You may encounter a problem with this error
 
