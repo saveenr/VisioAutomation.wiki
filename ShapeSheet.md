@@ -1,19 +1,23 @@
-Working with the ShapeSheet 
+# Working with the ShapeSheet 
 
-Identifying Cells
+### Identifying Cells
 You probably know that Visio has two ways of identifying a cell. 
-*Cells are identified by names - like "FillForegnd"
-*Cells are also identified by a triple of indices - (a section index, a row index, and a cell index) - ... or (s,r,c)for short
+
+* Cells are identified by names - like "FillForegnd"
+* Cells are also identified by a triple of indices - (a section index, a row index, and a cell index) - ... or (s,r,c)for short
 
 These (s,r,c) values are used a lot when you need to work with the visio ShapeSheet. They are so often passed around together that VisioAutomation contains a special struct called SRC to store them.
 The full name of the struct is VisioAutomation.ShapeSheet.SRC and in this documentation they will always be referred to as the SRC or (s,r,c) value
+
 let's create a struct from some literal numbers
+
 using VA=VisioAutomation;
 
 var src_0 = new VA.ShapeSheet.SRC(0,0,0);
 var src_1 = new VA.ShapeSheet.SRC((short) 0,(short) 0,(short) 0);
 
 But, what about a SRC to points to something useful like the fill foreground color? Simple enough ...
+
 using SEC=Microsoft.Office.Interop.Visio.VisSectionIndices;
 using ROW= Microsoft.Office.Interop.Visio.VisRowIndices;
 using CEL= Microsoft.Office.Interop.Visio.VisCellIndices;
