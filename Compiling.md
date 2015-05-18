@@ -22,10 +22,14 @@ should be aware that both assemblies have to reference the same version of Visio
 Visio Power Tools: “error MSB3326: Cannot import the following key file” You may
 encounter a problem with this error
 
-    C:\Windows\Microsoft.NET\Framework\v4.0.30319\Microsoft.Common.targets(1970,9): error MSB3326: Cannot import the following key file: . The key file may be password protected. To correct this, try to import the certificate again or import the certificate manually into the current user’s personal certificate store.
+    C:\Windows\Microsoft.NET\Framework\v4.0.30319\Microsoft.Common.targets(1970,9): 
+    error MSB3326: Cannot import the following key file: . The key file may be 
+    password protected. To correct this, try to import the certificate again or 
+    import the certificate manually into the current user’s personal certificate store.
 
-
-    C:\Windows\Microsoft.NET\Framework\v4.0.30319\Microsoft.Common.targets(1970,9): error MSB3321: Importing key file "VisioPowerToolsTemporaryKey10Year.pfx" was canceled.
+    C:\Windows\Microsoft.NET\Framework\v4.0.30319\Microsoft.Common.targets(1970,9): 
+    error MSB3321: Importing key file "VisioPowerToolsTemporaryKey10Year.pfx" 
+    was canceled.
 
  
 
