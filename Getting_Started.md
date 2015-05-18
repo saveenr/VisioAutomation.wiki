@@ -1,13 +1,14 @@
 Introduction to VisioAutomation 
+
 VisioAutomation is a set of .NET libraries designed to make it simpler to automate and programatically control Microsoft Visio.
  
-VisioAutomation helps you
- Write Visio Add-ins
- Automate Visio via scripting tools such as PowerShell and IronPython
- Control the Visio application from other applications
- Create Visio VDX files without using Visio
+### VisioAutomation helps you
+* Write Visio Add-ins
+* Automate Visio via scripting tools such as PowerShell and IronPython
+* Control the Visio application from other applications
 
-Resources
+
+### Resources
 The library simplifies a lot of tasks, but it cannot remove the need for you to be familiar with Visio and how it works.
 
 Discussion on VisGuy.com http://www.visguy.com/vgforum/
