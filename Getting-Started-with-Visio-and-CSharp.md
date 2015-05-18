@@ -1,99 +1,103 @@
-Getting Started with Visio and C#
-Introduction
+# Getting Started with Visio and C#
+
+
+###Introduction
+
 It's useful to understand some how some tasks are done in Visio directly using the automation - withoutusing the VisioAutomation library. 
 
-Hello World in C# (VS2010)
+
+### Hello World in C# (VS2010)
 First add a reference to the Visio Primary Interop Assembly:
-•	In the Solution Explorer, right click on References, select Add Reference
-•	The Add Reference dialog will launch
-•	In the .NET Tab select Microsoft.Office.Interop.Visio
-•	Click OK
+* In the Solution Explorer, right click on References, select Add Reference
+* The Add Reference dialog will launch
+* In the .NET Tab select Microsoft.Office.Interop.Visio
+* Click OK
 
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+	using System;
+	using System.Collections.Generic;
+	using System.Linq;
+	using System.Text;
+	
+	using IVisio = Microsoft.Office.Interop.Visio;
+	namespace Visio2007AutomationHelloWorldCSharp
+	{
+	    class Program
+	    {
+	        static void Main(string[] args)
+	        {
+	            var visapp = new IVisio.Application();
+	            var doc = visapp.Documents.Add("");
+	            var page = visapp.ActivePage;
+	            var shape = page.DrawRectangle(1, 1, 5, 4);
+	            shape.Text = "Hello World";
+	        }
+	    }
+	}
 
-using IVisio = Microsoft.Office.Interop.Visio;
-namespace Visio2007AutomationHelloWorldCSharp
-{
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            var visapp = new IVisio.Application();
-            var doc = visapp.Documents.Add("");
-            var page = visapp.ActivePage;
-            var shape = page.DrawRectangle(1, 1, 5, 4);
-            shape.Text = "Hello World";
-        }
-    }
-}
-
-
-Add a new empty doc
-var doc = app.Documents.Add( “” );
-
-
-High-Performance ShapeSheet operations: GetFormulas, GetResults, SetFormulas, SetResults
-
-Page.SetResults
- public static void Page_SetResults(IVisio.Document doc)
-    {
-        var pages = doc.Pages;
-        var page = pages.Add();
-        page.NameU = "PSR";
-
-        var shape = page.DrawRectangle(1, 1, 4, 3);
-        shape.get_CellsU("Width").Formula = "=(1.0+2.5)";
-        shape.get_CellsU("Height").Formula = "=(0.0+1.5)";
-
-        // BUILD UP THE REQUEST
-        short flags = 0;
-        var items = new[]
-        {
-            new {   shapeid = (short) shape.ID,
-                    section = (short) IVisio.VisSectionIndices.visSectionObject, 
-                    row     = (short) IVisio.VisRowIndices.visRowXFormOut, 
-                    cell    = (short) IVisio.VisCellIndices.visXFormWidth,
-                    result = 8.0 ,
-                    unitcode = (short) IVisio.VisUnitCodes.visNoCast },    
-
-            new {   shapeid = (short) shape.ID,
-                    section = (short) IVisio.VisSectionIndices.visSectionObject, 
-                    row     = (short) IVisio.VisRowIndices.visRowXFormOut, 
-                    cell    = (short) IVisio.VisCellIndices.visXFormHeight,
-                    result = 1.0 ,
-                    unitcode = (short) IVisio.VisUnitCodes.visNoCast }
-        };
-
-        // MAP THE REQUEST TO THE STRUCTURES VISIO EXPECTS
-        short[] SID_SRCStream = new short[items.Length * 4];
-        object[] results_objects = new object[items.Length];
-        object[] unitcodes = new object[items.Length];
-        for (int i = 0; i < items.Length; i++)
-        {
-            SID_SRCStream[i * 4 + 0] = items[i].shapeid;
-            SID_SRCStream[i * 4 + 1] = items[i].section;
-            SID_SRCStream[i * 4 + 2] = items[i].row;
-            SID_SRCStream[i * 4 + 3] = items[i].cell;
-            results_objects[i] = items[i].result;
-            unitcodes[i] = items[i].unitcode;
-        }
-
-        // EXECUTE THE REQUEST
-        short flags = (short)(IVisio.VisGetSetArgs.visSetBlastGuards | IVisio.VisGetSetArgs.visSetUniversalSyntax);
-        int count = shape.SetFormulas(SRCStream, formulas_objects, flags);
-
-        // DISPLAY THE INFORMATION
-        shape.Text = "SetFormulas";
-
-    }
+	
+	Add a new empty doc
+	var doc = app.Documents.Add( “” );
 
 
+### High-Performance ShapeSheet operations: GetFormulas, GetResults, SetFormulas, SetResults Page.SetResults
 
-Shape.SetResults
+	 public static void Page_SetResults(IVisio.Document doc)
+	    {
+	        var pages = doc.Pages;
+	        var page = pages.Add();
+	        page.NameU = "PSR";
+	
+	        var shape = page.DrawRectangle(1, 1, 4, 3);
+	        shape.get_CellsU("Width").Formula = "=(1.0+2.5)";
+	        shape.get_CellsU("Height").Formula = "=(0.0+1.5)";
+	
+	        // BUILD UP THE REQUEST
+	        short flags = 0;
+	        var items = new[]
+	        {
+	            new {   shapeid = (short) shape.ID,
+	                    section = (short) IVisio.VisSectionIndices.visSectionObject, 
+	                    row     = (short) IVisio.VisRowIndices.visRowXFormOut, 
+	                    cell    = (short) IVisio.VisCellIndices.visXFormWidth,
+	                    result = 8.0 ,
+	                    unitcode = (short) IVisio.VisUnitCodes.visNoCast },    
+	
+	            new {   shapeid = (short) shape.ID,
+	                    section = (short) IVisio.VisSectionIndices.visSectionObject, 
+	                    row     = (short) IVisio.VisRowIndices.visRowXFormOut, 
+	                    cell    = (short) IVisio.VisCellIndices.visXFormHeight,
+	                    result = 1.0 ,
+	                    unitcode = (short) IVisio.VisUnitCodes.visNoCast }
+	        };
+	
+	        // MAP THE REQUEST TO THE STRUCTURES VISIO EXPECTS
+	        short[] SID_SRCStream = new short[items.Length * 4];
+	        object[] results_objects = new object[items.Length];
+	        object[] unitcodes = new object[items.Length];
+	        for (int i = 0; i < items.Length; i++)
+	        {
+	            SID_SRCStream[i * 4 + 0] = items[i].shapeid;
+	            SID_SRCStream[i * 4 + 1] = items[i].section;
+	            SID_SRCStream[i * 4 + 2] = items[i].row;
+	            SID_SRCStream[i * 4 + 3] = items[i].cell;
+	            results_objects[i] = items[i].result;
+	            unitcodes[i] = items[i].unitcode;
+	        }
+	
+	        // EXECUTE THE REQUEST
+	        short flags = (short)(IVisio.VisGetSetArgs.visSetBlastGuards | IVisio.VisGetSetArgs.visSetUniversalSyntax);
+	        int count = shape.SetFormulas(SRCStream, formulas_objects, flags);
+	
+	        // DISPLAY THE INFORMATION
+	        shape.Text = "SetFormulas";
+	
+	    }
+	
+
+
+### Shape.SetResults
+
     public static void Shape_SetResults(IVisio.Document doc)
     {
         var pages = doc.Pages;
@@ -144,8 +148,9 @@ Shape.SetResults
     }
 
 
-Page.SetFormulas
-   public static void Page_SetFormulas(IVisio.Document doc)
+###Page.SetFormulas
+   
+	public static void Page_SetFormulas(IVisio.Document doc)
     {
         var pages = doc.Pages;
         var page = pages.Add();
@@ -301,7 +306,8 @@ Page.GetResults
     }
 
 
-Shape.GetResults
+# Shape.GetResults
+
     public static void Shape_GetResults(IVisio.Document doc)
     {
         var pages = doc.Pages;
@@ -352,7 +358,8 @@ Shape.GetResults
   
   }
 
-Page.GetFormulas
+# Page.GetFormulas
+
         var pages = doc.Pages;
         var page = pages.Add();
         page.NameU = "PGF";
@@ -396,7 +403,7 @@ Page.GetFormulas
         // DISPLAY THE INFORMATION
         shape.Text = string.Format("Formulas={0},{1}", formulas[0], formulas[1]);
 
-Shape.GetFormulas
+# Shape.GetFormulas
 
     public static void Shape_GetFormulas(IVisio.Document doc)
     {
@@ -443,31 +450,34 @@ Shape.GetFormulas
 
 
 
-Stencils and Masters
-Loading a Stencil
-short stencilflags = (short)IVisio.VisOpenSaveArgs.visOpenRO | (short)IVisio.VisOpenSaveArgs.visOpenDocked; 
-var stencildoc = visapp.Documents.OpenEx(“basic_u.vss”, stencilflags); 
+## Stencils and Masters
+
+### Loading a Stencil
+
+	short stencilflags = (short)IVisio.VisOpenSaveArgs.visOpenRO | (short)IVisio.VisOpenSaveArgs.visOpenDocked; 
+	var stencildoc = visapp.Documents.OpenEx(“basic_u.vss”, stencilflags); 
 
 
 
-Dropping a Single Shape
-var rectangle = stencildoc.Masters["Rectangle" ]; 
-var shape = page.Drop(rectangle, 1.0, 2.0 ); 
+### Dropping a Single Shape
+	var rectangle = stencildoc.Masters["Rectangle" ]; 
+	var shape = page.Drop(rectangle, 1.0, 2.0 ); 
 
 
 
-Dropping Multiple Shapes
-var rectangle = stencildoc.Masters[ "Rectangle"]; 
-var masters = new object[] { rectangle }; 
-var xys = new double[] { 1.0, 2.0}; 
-System.Array out_ids_sa; 
-page.DropManyU(masters, xys, out out_ids_sa); 
-short[] out_ids = (short[]) out_ids_sa; 
+### Dropping Multiple Shapes
+	var rectangle = stencildoc.Masters[ "Rectangle"]; 
+	var masters = new object[] { rectangle }; 
+	var xys = new double[] { 1.0, 2.0}; 
+	System.Array out_ids_sa; 
+	page.DropManyU(masters, xys, out out_ids_sa); 
+	short[] out_ids = (short[]) out_ids_sa; 
 
 
 
 
 
-Getting a Cell by Name
-// C# Visual Studio 2010
-var cell = shape.CellsU[ "Char.Style" ] 
+###Getting a Cell by Name
+
+	// C# Visual Studio 2010
+	var cell = shape.CellsU[ "Char.Style" ] 

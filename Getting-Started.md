@@ -1,4 +1,4 @@
-Introduction to VisioAutomation 
+# Introduction to VisioAutomation 
 
 VisioAutomation is a set of .NET libraries designed to make it simpler to automate and programatically control Microsoft Visio.
  
@@ -11,11 +11,13 @@ VisioAutomation is a set of .NET libraries designed to make it simpler to automa
 ### Resources
 The library simplifies a lot of tasks, but it cannot remove the need for you to be familiar with Visio and how it works.
 
-Discussion on VisGuy.com http://www.visguy.com/vgforum/
+#### Discussion on VisGuy.com
+http://www.visguy.com/vgforum/
 
-Visio Questions on StackOverflow http://stackoverflow.com/questions/tagged/visio
+#### Visio Questions on StackOverflow
+http://stackoverflow.com/questions/tagged/visio
 
-Visio 2003 Developer's Survival Pack by Graham Widemann
+#### Visio 2003 Developer's Survival Pack by Graham Widemann
 
 Language: English
 
