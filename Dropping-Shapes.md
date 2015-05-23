@@ -1,12 +1,6 @@
 # Dropping Shapes
 
-### Namespace
-	None
-
-### Key Classes
-	VisioAutomation.Extensions
-
-### Extension Methods
+### Extension Methods in VisioAutomation.Extensions
 * Documents.OpenStencil
 * Page.Drop
 * Page.DropManyU
