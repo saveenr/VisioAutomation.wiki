@@ -19,4 +19,5 @@ Git Clone url: https://github.com/saveenr/VisioAutomation/
 ### Related Projects
 * [VisioAutomation.VDX](https://github.com/saveenr/VisioAutomation.VDX) - to generate simple Visio XML (VDX) files without even having Visio installed.
 
-
+### Fun Stuff
+- Watch the Gource visualization of the Git commits from 1011 to 2015: https://vimeo.com/128739957
