@@ -8,8 +8,8 @@ Git Clone url: https://github.com/saveenr/VisioAutomation/
 ### Tools
 
 * **[Visio PowerShell](https://github.com/saveenr/VisioPowerShell/wiki)** - a PowerShell module for Automating Visio 2010.
-* **Power Tools for Visio 2010** - Semi-Useful tools (in active development) [Downloads](https://onedrive.live.com/?cid=1ff099edb1c7ebfa&id=1FF099EDB1C7EBFA%21172641) 
-* **Power Tools for Visio 2007** - Semi-Useful tools Stable (in maintenance mode) [Downloads](https://onedrive.live.com/?cid=1ff099edb1c7ebfa&id=1FF099EDB1C7EBFA%21172641) 
+* **Power Tools for Visio 2010** - Semi-Useful tools (in active development) [Downloads](https://github.com/saveenr/Visio-Power-Tools/releases) 
+* **Power Tools for Visio 2007** - Semi-Useful tools Stable (in maintenance mode) [Downloads](https://github.com/saveenr/Visio-Power-Tools/releases) 
 
 ### NuGet Packages
 
