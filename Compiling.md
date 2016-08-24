@@ -5,19 +5,9 @@ Compiling VisioAutomation
 -   Visio 2010
 -   Visual Studio 2015
 
- 
-
-### Using the VisioAutomation Library in your projects
-
-If you develop your own .NET assembly that uses the VisioAutomation library you
-should be aware that both assemblies have to reference the same version of Visio
-(in this case Visio 2010).
-
- 
-
 ### Troubleshooting Compilation Problems with Visio Power Tools
 
-Visio Power Tools: “error MSB3326: Cannot import the following key file” You may
+Visio Power Tools: "error MSB3326: Cannot import the following key file” You may
 encounter a problem with this error
 
     C:\Windows\Microsoft.NET\Framework\v4.0.30319\Microsoft.Common.targets(1970,9): 
@@ -29,7 +19,6 @@ encounter a problem with this error
     error MSB3321: Importing key file "VisioPowerToolsTemporaryKey10Year.pfx" 
     was canceled.
 
- 
 
 This error happens one some developer workstations and not on others due to VSTO
 requiring a key.
