@@ -1,6 +1,3 @@
-Compiling VisioAutomation
-=========================
-
 ### What You Need to Compile
 -   Visio 2010
 -   Visual Studio 2015
@@ -19,15 +16,10 @@ encounter a problem with this error
     error MSB3321: Importing key file "VisioPowerToolsTemporaryKey10Year.pfx" 
     was canceled.
 
-
 This error happens one some developer workstations and not on others due to VSTO
-requiring a key.
-
- 
+requiring a key. 
 
 There are **two options **that may help
-
- 
 
 ### Option 1 
 
