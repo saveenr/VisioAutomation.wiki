@@ -2,10 +2,8 @@ Compiling VisioAutomation
 =========================
 
 ### What You Need to Compile
-
--   2010
-
--   Visual Studio 2012
+-   Visio 2010
+-   Visual Studio 2015
 
  
 
