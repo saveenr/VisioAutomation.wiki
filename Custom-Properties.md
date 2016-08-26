@@ -1,4 +1,4 @@
-# Basic Usage with a single shape
+## Basic Usage with a single shape
 
 ### Setting a custom property and getting the custom properties on a shape	
 
@@ -31,39 +31,37 @@ NOTES:
     * Value
     * Verify
 
-### Retrieving the Custom Properties for a multiple shapes
+## Working with multiple shapes
 
+            var page = doc.Pages.Add();
+            var s1 = page.DrawRectangle(0, 0, 1, 1);
+            var s2 = page.DrawRectangle(2, 2, 4, 4);
 
-       var page = doc.Pages.Add();
-       var s1 = page.DrawRectangle(0, 0, 1, 1);
-       var s2 = page.DrawRectangle(2, 2, 4, 4);
+            var cp1 = new VisioAutomation.Shapes.CustomProperties.CustomPropertyCells();
+            cp1.Value = "Hello";
+            VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Set(s1, "Propname", cp1);
 
-       var cp1 = new VisioAutomation.Shapes.CustomProperties.CustomPropertyCells();
-       cp1.Value = "Hello";
-       VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Set(s1, "Propname", cp1);
+            var cp2 = new VisioAutomation.Shapes.CustomProperties.CustomPropertyCells();
+            cp2.Value = "World";
+            VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Set(s2, "Propname", cp2);
 
-       var cp2 = new VisioAutomation.Shapes.CustomProperties.CustomPropertyCells();
-       cp2.Value = "World";
-       VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Set(s2, "Propname", cp2);
+            // Retrieve all the Custom properties from multiple shapes
 
-       var shapes = new[] {s1, s2};
-       var props = VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Get(page,shapes);
+            var shapes = new[] {s1, s2};
+            var props = VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Get(page,shapes);
 
+            // Delete the properties from the shapes
+            VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Delete(s1, "Propname");
+            VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Delete(s2, "Propname");
 
-### Deleting a custom property
+### Counting properties and finding names
 
+            var page = doc.Pages.Add();
+            var s1 = page.DrawRectangle(0, 0, 1, 1);
 
-	VA.CustomProperties.CustomPropertyHelper.Delete (s1,"CP1");
+            var cp1 = new VisioAutomation.Shapes.CustomProperties.CustomPropertyCells();
+            cp1.Value = "Hello";
+            VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Set(s1, "Propname", cp1);
 
-
-### Finding out how many custom properties a shape has
-
-
-	int count = VA.CustomProperties.CustomPropertyHelper.GetCount(s1);
-
-
-### Getting the names of all the custom properties
-
-
-	string [] names = VA.CustomProperties.CustomPropertyHelper.GetNames(s1);
-
+            int num_custom_props = VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.GetCount(s1);
+            var custom_prop_names = VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.GetNames(s1);
