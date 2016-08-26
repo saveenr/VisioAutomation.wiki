@@ -46,7 +46,9 @@ This holds the values for the custom properties:
        cp2.Value = "World";
        VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Set(s2, "Propname", cp2);
 
-       var props = VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Get(page,new[] {s1,s2});
+       var shapes = new[] {s1, s2};
+       var props = VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Get(page,shapes);
+
 
 ### Deleting a custom property
 
