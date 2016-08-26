@@ -1,19 +1,23 @@
 # Custom Properties
 
+### Setting a custom property and getting the custom properties on a shape	
 
-### Namespace
+    var page = doc.Pages.Add();
+    var s1 = page.DrawRectangle(0, 0, 1, 1);
+    var cp = new VisioAutomation.Shapes.CustomProperties.CustomPropertyCells();
+    cp.Value = "Hello World";
+    VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Set(s1, "Propname", cp);
 
-	VisioAutomation.CustomProperties
 
-### Key Classes
+## Getting the custom Properties on a shape
 
-* CustomPropertyHelper
+    var props = VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Get(s1);
 
-This static class contains the core helper methods.
+This will return a dictionary. The keys of the dictionary are the custom property names, the values are CustomPropertyCells objects.
 
 ### The CustomPropertyCells Object
 
-This holds the shapesheet values for the custom properties:
+This holds the values for the custom properties:
 
 * Calendar
 * Format
@@ -26,29 +30,23 @@ This holds the shapesheet values for the custom properties:
 * Value
 * Verify
 
-### Retrieving the Custom Properties for a single shape
-
-	var s1 = page.DrawRectangle(0, 0, 1, 1);
-	var props = VA.CustomProperties.CustomPropertyHelper.Get (s1);
-
-
-This will return a dictionary. The keys of the dictionary are the custom property names, the values are CustomPropertyCells objects.
-
 
 ### Retrieving the Custom Properties for a multiple shapes
 
-	var s1 = page.DrawRectangle(0, 0, 1, 1);
-	var s2 = page.DrawRectangle(2, 2, 3, 3);
-	var shapes = new[] {s1, s2};
-	var props = VA.CustomProperties.CustomPropertyHelper.Get (page, shapes);
 
+       var page = doc.Pages.Add();
+       var s1 = page.DrawRectangle(0, 0, 1, 1);
+       var s2 = page.DrawRectangle(2, 2, 4, 4);
 
-### Setting a custom property
+       var cp1 = new VisioAutomation.Shapes.CustomProperties.CustomPropertyCells();
+       cp1.Value = "Hello";
+       VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Set(s1, "Propname", cp1);
 
-	
-	var cp = new VA.CustomProperties.CustomPropertyCells();
-	cp.Value = "Hello World";
-	VA.CustomProperties.CustomPropertyHelper.Set (s1,"CP1",cp);
+       var cp2 = new VisioAutomation.Shapes.CustomProperties.CustomPropertyCells();
+       cp2.Value = "World";
+       VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Set(s2, "Propname", cp2);
+
+       var props = VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Get(page,new[] {s1,s2});
 
 ### Deleting a custom property
 
