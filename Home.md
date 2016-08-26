@@ -21,3 +21,6 @@ Git Clone url: https://github.com/saveenr/VisioAutomation/
 
 ### Fun Stuff
 - Watch the Gource visualization of the Git commits from 1011 to 2015: https://vimeo.com/128739957
+
+### References
+- TO use VisioAutomation, your project will need a reference to the "Microsoft Visio 14.0 Type Library". Version 4.14
