@@ -1,6 +1,4 @@
-## Basic Usage with a single shape
-
-### Setting a custom property and getting the custom properties on a shape	
+### Basic Usage with a single shape
 
             var page = doc.Pages.Add();
             var s1 = page.DrawRectangle(0, 0, 1, 1);
@@ -31,7 +29,7 @@ NOTES:
     * Value
     * Verify
 
-## Working with multiple shapes
+### Working with multiple shapes
 
             var page = doc.Pages.Add();
             var s1 = page.DrawRectangle(0, 0, 1, 1);
