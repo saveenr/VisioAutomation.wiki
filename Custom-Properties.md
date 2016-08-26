@@ -1,35 +1,35 @@
-# Custom Properties
+# Basic Usage with a single shape
 
 ### Setting a custom property and getting the custom properties on a shape	
 
-    var page = doc.Pages.Add();
-    var s1 = page.DrawRectangle(0, 0, 1, 1);
-    var cp = new VisioAutomation.Shapes.CustomProperties.CustomPropertyCells();
-    cp.Value = "Hello World";
-    VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Set(s1, "Propname", cp);
+            var page = doc.Pages.Add();
+            var s1 = page.DrawRectangle(0, 0, 1, 1);
+            var cp = new VisioAutomation.Shapes.CustomProperties.CustomPropertyCells();
+            cp.Value = "Hello World";
+            VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Set(s1, "Propname", cp);
+
+            // Retrieve all the Custom properties from a shape
+
+            var props = VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Get(s1);
+
+            // Delete the property from the shape
+
+            VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Delete(s1, "Propname");
 
 
-## Getting the custom Properties on a shape
-
-    var props = VisioAutomation.Shapes.CustomProperties.CustomPropertyHelper.Get(s1);
-
-This will return a dictionary. The keys of the dictionary are the custom property names, the values are CustomPropertyCells objects.
-
-### The CustomPropertyCells Object
-
-This holds the values for the custom properties:
-
-* Calendar
-* Format
-* Invisible
-* Label
-* LangId
-* Prompt
-* SortKey
-* Type
-* Value
-* Verify
-
+NOTES:
+* CustomPropertyHelper.Get returns a dictionary. The keys of the dictionary are the custom property names, the values are CustomPropertyCells objects.
+* The CustomPropertyCells Object holds the values for the custom properties:
+    * Calendar
+    * Format
+    * Invisible
+    * Label
+    * LangId
+    * Prompt
+    * SortKey
+    * Type
+    * Value
+    * Verify
 
 ### Retrieving the Custom Properties for a multiple shapes
 
