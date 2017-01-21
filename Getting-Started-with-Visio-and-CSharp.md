@@ -1,20 +1,17 @@
-# Getting Started with Visio and C#
+## Introduction
 
+It's useful to understand some how some tasks are done in Visio directly using the automation - without using the VisioAutomation library. 
 
-###Introduction
+## Hello World in C# (VS2015)
 
-It's useful to understand some how some tasks are done in Visio directly using the automation - withoutusing the VisioAutomation library. 
+### Add a reference to the Visio Primary Interop Assembly:
 
-
-### Hello World in C# (VS2010)
-
-First add a reference to the Visio Primary Interop Assembly:
 * In the Solution Explorer, right click on References, select Add Reference
 * The Add Reference dialog will launch
 * In the .NET Tab select Microsoft.Office.Interop.Visio
 * Click OK
 
-   using System;
+    using System;
     using System.Collections.Generic;
     using System.Linq;
     using System.Text;
@@ -36,11 +33,12 @@ First add a reference to the Visio Primary Interop Assembly:
     }
 
 
-    Add a new empty doc
-    var doc = app.Documents.Add( “” );
+    // Add a new empty doc
+    var doc = app.Documents.Add( "" );
 
+## High-Performance ShapeSheet operations
 
-### High-Performance ShapeSheet operations: GetFormulas, GetResults, SetFormulas, SetResults Page.SetResults
+### Page.Page.SetResults
 
 	 public static void Page_SetResults(IVisio.Document doc)
 	    {
@@ -485,7 +483,7 @@ First add a reference to the Visio Primary Interop Assembly:
 
 ## Advanced Notes
 
-# getting the Microsoft.Office.Interop.Visio.dll assembly from the GAC
+### getting the Microsoft.Office.Interop.Visio.dll assembly from the GAC
 
 * Launch CMD
 * Run this command
