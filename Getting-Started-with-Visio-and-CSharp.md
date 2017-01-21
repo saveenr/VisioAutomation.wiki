@@ -487,8 +487,12 @@ It's useful to understand some how some tasks are done in Visio directly using t
 
 * Launch CMD
 * Run this command
+
     SUBST x: C:\Windows\assembly
+
 * CD to the location of the Assembly
+
     CD X:\GAC_MSIL\Microsoft.Office.Interop.Visio\14.0.0.0__71e9bce111e9429c
+
 * Copy Microsoft.Office.Interop.Visio.dll from that folder somewhere else 
 
