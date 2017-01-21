@@ -148,7 +148,7 @@ First add a reference to the Visio Primary Interop Assembly:
     }
 
 
-###Page.SetFormulas
+### Page.SetFormulas
    
 	public static void Page_SetFormulas(IVisio.Document doc)
     {
@@ -200,7 +200,7 @@ First add a reference to the Visio Primary Interop Assembly:
 
 
 
-Shape.SetFormulas
+### Shape.SetFormulas
 
 
     public static void Shape_SetFormulas(IVisio.Document doc)
@@ -250,7 +250,7 @@ Shape.SetFormulas
 
 
 
-Page.GetResults
+### Page.GetResults
 
     public static void Page_GetResults(IVisio.Document doc)
     {
@@ -306,7 +306,7 @@ Page.GetResults
     }
 
 
-# Shape.GetResults
+### Shape.GetResults
 
     public static void Shape_GetResults(IVisio.Document doc)
     {
@@ -358,7 +358,7 @@ Page.GetResults
   
   }
 
-# Page.GetFormulas
+### Page.GetFormulas
 
         var pages = doc.Pages;
         var page = pages.Add();
@@ -403,7 +403,7 @@ Page.GetResults
         // DISPLAY THE INFORMATION
         shape.Text = string.Format("Formulas={0},{1}", formulas[0], formulas[1]);
 
-# Shape.GetFormulas
+### Shape.GetFormulas
 
     public static void Shape_GetFormulas(IVisio.Document doc)
     {
@@ -477,7 +477,7 @@ Page.GetResults
 
 
 
-###Getting a Cell by Name
+### Getting a Cell by Name
 
 	// C# Visual Studio 2010
 	var cell = shape.CellsU[ "Char.Style" ] 
