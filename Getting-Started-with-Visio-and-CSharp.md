@@ -11,6 +11,8 @@ It's useful to understand some how some tasks are done in Visio directly using t
 * In the .NET Tab select Microsoft.Office.Interop.Visio
 * Click OK
 
+Sample code:
+
     using System;
     using System.Collections.Generic;
     using System.Linq;
